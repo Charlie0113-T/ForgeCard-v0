@@ -102,7 +102,7 @@ Suggested bring-up order on the Pi — each step adds exactly one new way to fai
 
 ### 3. Frontend
 
-Settled decision: the frontend is deployed to **Vercel** at `https://forgecard.echoforgellc.tech`, and the Pi runs no Node process at all. Point the kiosk browser at that URL.
+Settled decision: the frontend is deployed to **Vercel** at `https://forgecard.echoforgeef.com`, and the Pi runs no Node process at all. Point the kiosk browser at that URL.
 
 For local frontend development only (not on the Pi):
 
@@ -117,7 +117,7 @@ npm run dev
 **v0: by hand.** Start Chromium pointed at the frontend's base URL (no `?address=` yet — that's what idle looks like) and press F11:
 
 ```bash
-chromium https://forgecard.echoforgellc.tech
+chromium https://forgecard.echoforgeef.com
 ```
 
 F11 replaces the `--kiosk` flag's fullscreen behavior, but nothing else it did. A hand-fullscreened window still shows the mouse pointer, session-restore bubbles, and update prompts — acceptable while bringing the reader up, not acceptable in front of an audience. `unclutter` hides the idle pointer; the flags below suppress the rest.
@@ -126,7 +126,7 @@ F11 replaces the `--kiosk` flag's fullscreen behavior, but nothing else it did. 
 
 ```bash
 chromium --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble \
-  --check-for-update-interval=31536000 https://forgecard.echoforgellc.tech
+  --check-for-update-interval=31536000 https://forgecard.echoforgeef.com
 ```
 
 For starting on boot, **Wayland compositor autostart is the preferred route** — it is a simpler path than SSH plus a systemd unit, and V1 should take it while replacing the debounce at the same time (see the README's "Deferred to V1"). The systemd pattern below is kept as the fallback for a headless or non-Wayland setup; adjust `ExecStart`, `User`, and `WorkingDirectory` to the real account, as the Pi in use is `charles`, not the `pi` default. On the Pi's older LXDE desktop the equivalent hook is `~/.config/lxsession/LXDE-pi/autostart`.
@@ -157,7 +157,7 @@ Also v1's problem: tab accumulation. Every tap adds a tab to the running Chromiu
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_ECHOID_API_URL` | `https://api-id.echoforgellc.tech` | EchoID profile API the browser calls directly once it has `?address=` |
+| `NEXT_PUBLIC_ECHOID_API_URL` | `https://api-id.echoforgeef.com` | EchoID profile API the browser calls directly once it has `?address=` |
 
 No backend environment variables — there's no server-side component to the kiosk anymore beyond your Pi-side script, which reads `card_store.json` directly.
 
@@ -177,7 +177,7 @@ No backend environment variables — there's no server-side component to the kio
 
 **A real user's name shows "UNNAMED" on the kiosk.** The EchoID API's `display_name` field is `null` for their profile — this is expected now that the frontend only ever sees what the EchoID API returns, not the friendly name recorded locally in `card_store.json` at bind time. See the README's v0.3 dev log entry.
 
-**Browser console shows a CORS error calling `api-id.echoforgellc.tech`.** Unlikely — the API reflects `Access-Control-Allow-Origin` for whatever origin makes the request, verified against both `localhost:3000` and `forgecard.echoforgellc.tech`. If it does happen, it means the API's CORS policy changed; check with whoever owns the EchoID API before working around it client-side.
+**Browser console shows a CORS error calling `api-id.echoforgeef.com`.** Unlikely — the API reflects `Access-Control-Allow-Origin` for whatever origin makes the request, verified against both `localhost:3000` and the kiosk host (then `forgecard.echoforgellc.tech`, now `forgecard.echoforgeef.com`). If it does happen, it means the API's CORS policy changed; check with whoever owns the EchoID API before working around it client-side.
 
 **Same card scanned twice in a row does something weird.** Debouncing repeat reads of the same UID is `forgecard_kiosk.py`'s responsibility — a card resting on the reader fires continuously. The earlier prototype used a 5-second window; treat that as a starting point, not a rule, and tune it against a real card.
 
@@ -185,7 +185,7 @@ No backend environment variables — there's no server-side component to the kio
 
 ## Deploying Frontend Updates
 
-The frontend is a standard Next.js app — deploy it to Vercel like other EchoForge products (see root `DESIGN.md` -> Technical Architecture) and point `forgecard.echoforgellc.tech` at it. Rebuilding the frontend does not require touching the Pi at all, since it talks to the EchoID API directly and has no backend dependency.
+The frontend is a standard Next.js app — deploy it to Vercel like other EchoForge products (see root `DESIGN.md` -> Technical Architecture) and point `forgecard.echoforgeef.com` at it. Rebuilding the frontend does not require touching the Pi at all, since it talks to the EchoID API directly and has no backend dependency.
 
 **Vercel Root Directory must be `frontend`.** This repo's root holds the Pi-side Python, not the Next.js app — there is no `package.json` at the top level. If Root Directory is left at the repo root, Vercel's framework detection finds nothing, falls back to the "Other" preset, and the build fails with:
 
