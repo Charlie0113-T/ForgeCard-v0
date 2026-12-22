@@ -1,10 +1,12 @@
 # ForgeCard V0
 
+<p align="center">
+  <img src="frontend/public/tap-card.svg" alt="ForgeCard tap card" width="480">
+</p>
+
 A local-first NFC identity kiosk for the EchoForge ecosystem — part of the Echo Family.
 
 **Live kiosk display:** `forgecard.echoforgeef.com`
-
- frontend/public/tap-card.svg
 
 ---
 
