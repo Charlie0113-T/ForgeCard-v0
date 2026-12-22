@@ -4,6 +4,8 @@ A local-first NFC identity kiosk for the EchoForge ecosystem — part of the Ech
 
 **Live kiosk display:** `forgecard.echoforgeef.com`
 
+ frontend/public/tap-card.svg
+
 ---
 
 ## Overview
